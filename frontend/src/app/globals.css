@@ -1,0 +1,271 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── NEXORA Design System ─────────────────────────────────── */
+@layer base {
+  :root {
+    /* Brand Colors */
+    --neon-cyan: 0 212 255;
+    --neon-purple: 123 94 167;
+    --neon-green: 0 255 136;
+    --neon-orange: 255 107 53;
+    --neon-gold: 255 215 0;
+
+    /* Backgrounds */
+    --bg-base: 2 4 8;
+    --bg-surface: 7 13 20;
+    --bg-elevated: 10 21 32;
+    --bg-card: 12 24 38;
+
+    /* Borders */
+    --border-subtle: rgba(0, 212, 255, 0.08);
+    --border-default: rgba(0, 212, 255, 0.15);
+    --border-strong: rgba(0, 212, 255, 0.3);
+
+    /* Text */
+    --text-primary: 224 232 240;
+    --text-secondary: 120 150 170;
+    --text-muted: 60 90 110;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: rgb(var(--bg-base));
+    color: rgb(var(--text-primary));
+    font-family: var(--font-inter), system-ui, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: rgba(0, 212, 255, 0.2);
+    color: rgb(var(--text-primary));
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: rgb(var(--bg-surface));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(0, 212, 255, 0.3);
+    border-radius: 2px;
+  }
+}
+
+/* ─── Scanline Effect ───────────────────────────────────────── */
+.scanline::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 212, 255, 0.012) 2px,
+    rgba(0, 212, 255, 0.012) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ─── Neon Glow Effects ─────────────────────────────────────── */
+.glow-cyan  { box-shadow: 0 0 20px rgba(0, 212, 255, 0.3); }
+.glow-purple { box-shadow: 0 0 20px rgba(123, 94, 167, 0.3); }
+.glow-green  { box-shadow: 0 0 20px rgba(0, 255, 136, 0.3); }
+.glow-orange { box-shadow: 0 0 20px rgba(255, 107, 53, 0.3); }
+
+.text-glow-cyan {
+  text-shadow: 0 0 12px rgba(0, 212, 255, 0.6);
+}
+
+/* ─── Gradient Text ─────────────────────────────────────────── */
+.gradient-text {
+  background: linear-gradient(90deg, #00d4ff 0%, #7b5ea7 50%, #00ff88 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-cyan-purple {
+  background: linear-gradient(90deg, #00d4ff, #7b5ea7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Cards ─────────────────────────────────────────────────── */
+.nexora-card {
+  background: rgb(var(--bg-surface));
+  border: 1px solid var(--border-default);
+  border-radius: 12px;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.nexora-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+.nexora-card-inner {
+  background: rgb(var(--bg-elevated));
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 10px;
+}
+
+/* ─── Buttons ───────────────────────────────────────────────── */
+.btn-primary {
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.15), rgba(123, 94, 167, 0.15));
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  color: #00d4ff;
+  border-radius: 8px;
+  padding: 8px 20px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  transition: all 0.2s;
+  cursor: pointer;
+  font-family: var(--font-mono);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.25), rgba(123, 94, 167, 0.25));
+  border-color: rgba(0, 212, 255, 0.6);
+  box-shadow: 0 0 16px rgba(0, 212, 255, 0.2);
+}
+
+.btn-danger {
+  background: rgba(255, 107, 53, 0.1);
+  border: 1px solid rgba(255, 107, 53, 0.3);
+  color: #ff6b35;
+}
+
+/* ─── Status Indicators ─────────────────────────────────────── */
+.status-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.status-dot.healthy  { background: #00ff88; box-shadow: 0 0 6px #00ff88; animation: pulse-green 2s infinite; }
+.status-dot.warning  { background: #ffd700; box-shadow: 0 0 6px #ffd700; }
+.status-dot.error    { background: #ff4444; box-shadow: 0 0 6px #ff4444; animation: pulse-red 1s infinite; }
+.status-dot.idle     { background: rgba(0, 212, 255, 0.5); }
+
+@keyframes pulse-green {
+  0%, 100% { opacity: 1; box-shadow: 0 0 6px #00ff88; }
+  50%       { opacity: 0.6; box-shadow: none; }
+}
+
+@keyframes pulse-red {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+/* ─── Terminal style ────────────────────────────────────────── */
+.terminal {
+  background: #010508;
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  border-radius: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #00ff88;
+  padding: 16px;
+  overflow: auto;
+}
+
+.terminal .prompt::before {
+  content: '$ ';
+  color: #00d4ff;
+}
+
+/* ─── Loading animations ────────────────────────────────────── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.animate-fade-in-up { animation: fadeInUp 0.4s ease forwards; }
+.animate-fade-in    { animation: fadeIn 0.3s ease forwards; }
+
+/* ─── Grid utilities ────────────────────────────────────────── */
+.nexora-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.nexora-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.nexora-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+/* ─── Sidebar ───────────────────────────────────────────────── */
+.sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  background: rgb(var(--bg-surface));
+  border-right: 1px solid var(--border-subtle);
+  height: 100vh;
+  position: fixed;
+  left: 0;
+  top: 0;
+  overflow-y: auto;
+  z-index: 100;
+}
+
+.main-content {
+  margin-left: 240px;
+  min-height: 100vh;
+}
+
+/* ─── Holographic effect ────────────────────────────────────── */
+.holographic {
+  background: linear-gradient(
+    135deg,
+    rgba(0, 212, 255, 0.05) 0%,
+    rgba(123, 94, 167, 0.05) 50%,
+    rgba(0, 255, 136, 0.05) 100%
+  );
+  backdrop-filter: blur(8px);
+}
+
+/* ─── Code blocks ───────────────────────────────────────────── */
+pre, code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+pre {
+  background: #010508;
+  border: 1px solid rgba(0, 212, 255, 0.1);
+  border-radius: 8px;
+  padding: 16px;
+  overflow-x: auto;
+  color: #00d4ff;
+}

@@ -1,0 +1,96 @@
+# =============================================================
+# NEXORA — Python Backend Dependencies
+# =============================================================
+
+# ─── Web Framework ────────────────────────────────────────────
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+uvloop==0.20.0
+httptools==0.6.1
+
+# ─── WebSocket & GraphQL ──────────────────────────────────────
+websockets==13.1
+strawberry-graphql[fastapi]==0.243.0
+
+# ─── Database ─────────────────────────────────────────────────
+sqlalchemy[asyncio]==2.0.35
+asyncpg==0.29.0
+alembic==1.13.3
+psycopg2-binary==2.9.9
+
+# ─── Redis ────────────────────────────────────────────────────
+redis[hiredis]==5.1.0
+
+# ─── Vector DB ────────────────────────────────────────────────
+qdrant-client==1.11.3
+
+# ─── Graph DB ─────────────────────────────────────────────────
+neo4j==5.25.0
+
+# ─── Object Storage ───────────────────────────────────────────
+minio==7.2.9
+boto3==1.35.36
+
+# ─── AI & LLM ─────────────────────────────────────────────────
+anthropic==0.37.1
+openai==1.51.2
+langchain==0.3.3
+langchain-anthropic==0.2.3
+langchain-openai==0.2.3
+langgraph==0.2.35
+llama-index==0.11.20
+
+# ─── Browser Automation ───────────────────────────────────────
+playwright==1.48.0
+
+# ─── HTTP Client ──────────────────────────────────────────────
+httpx[http2]==0.27.2
+aiohttp==3.10.10
+
+# ─── Data & ML ────────────────────────────────────────────────
+numpy==2.1.2
+pandas==2.2.3
+scikit-learn==1.5.2
+sentence-transformers==3.2.1
+
+# ─── Security ─────────────────────────────────────────────────
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+cryptography==43.0.3
+python-multipart==0.0.12
+
+# ─── Validation & Config ──────────────────────────────────────
+pydantic==2.9.2
+pydantic-settings==2.5.2
+
+# ─── Task Queue ───────────────────────────────────────────────
+celery[redis]==5.4.0
+flower==2.0.1
+
+# ─── Monitoring & Observability ───────────────────────────────
+prometheus-client==0.21.0
+opentelemetry-api==1.27.0
+opentelemetry-sdk==1.27.0
+opentelemetry-instrumentation-fastapi==0.48b0
+
+# ─── Social Media SDKs ────────────────────────────────────────
+tweepy==4.14.0
+python-telegram-bot==21.6
+discord.py==2.4.0
+
+# ─── Utilities ────────────────────────────────────────────────
+python-dotenv==1.0.1
+python-dateutil==2.9.0
+rich==13.9.2
+typer==0.12.5
+loguru==0.7.2
+psutil==6.1.0
+docker==7.1.0
+schedule==1.2.2
+
+# ─── Testing ──────────────────────────────────────────────────
+pytest==8.3.3
+pytest-asyncio==0.24.0
+pytest-cov==5.0.0
+httpx==0.27.2
+factory-boy==3.3.1
